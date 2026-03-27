@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "339925364848",
+    "project_id": "projectmynx2026",
+    "storage_bucket": "projectmynx2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:339925364848:android:4fa6f73196a211a4c344b5",
+        "android_client_info": {
+          "package_name": "com.example.mynx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "339925364848-phv1romakv7t7nuefunnuvv2upnocpag.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.mynx",
+            "certificate_hash": "24ceb52fab33b2d7966a420fe6ee7f21d48730d4"
+          }
+        },
+        {
+          "client_id": "339925364848-6eiolqpt9085k4osgnt954v77jpl6ust.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCirUaCL-R1__A5NEhxB78CWFUhjoOulpw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "339925364848-6eiolqpt9085k4osgnt954v77jpl6ust.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
