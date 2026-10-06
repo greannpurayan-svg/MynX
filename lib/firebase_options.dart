@@ -23,20 +23,14 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for ios - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return ios;
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
           'you can reconfigure this by running the FlutterFire CLI again.',
         );
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -65,4 +59,25 @@ class DefaultFirebaseOptions {
     projectId: 'projectmynx2026',
     storageBucket: 'projectmynx2026.firebasestorage.app',
   );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyDelO9qj8NuOK9Qt8VpKPzMGL1xGY_mKZE',
+    appId: '1:339925364848:web:d6e785157c15806cc344b5',
+    messagingSenderId: '339925364848',
+    projectId: 'projectmynx2026',
+    authDomain: 'projectmynx2026.firebaseapp.com',
+    storageBucket: 'projectmynx2026.firebasestorage.app',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyB7VQhBSthbvRQKwd2rndKuvdcC2lGUv1Q',
+    appId: '1:339925364848:ios:43fb816cf95c9664c344b5',
+    messagingSenderId: '339925364848',
+    projectId: 'projectmynx2026',
+    storageBucket: 'projectmynx2026.firebasestorage.app',
+    androidClientId: '339925364848-phv1romakv7t7nuefunnuvv2upnocpag.apps.googleusercontent.com',
+    iosClientId: '339925364848-05g8iikvtj0vdsdf7dgmjjsdst862o92.apps.googleusercontent.com',
+    iosBundleId: 'com.example.mynx',
+  );
+
 }
