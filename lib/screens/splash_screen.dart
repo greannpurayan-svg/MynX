@@ -2,6 +2,7 @@ import '../constants.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../themes.dart';
+import 'dart:async';
 
 // ─────────────────────────────────────────────
 //  SPLASH SCREEN
@@ -16,6 +17,7 @@ class SplashScreenState extends State<SplashScreen>
     with TickerProviderStateMixin {
   late AnimationController _logoCtrl, _pulseCtrl, _particleCtrl;
   late Animation<double> _logoFade, _logoScale, _pulse;
+  Timer? _startTimer;
 
   @override
   void initState() {
@@ -36,13 +38,14 @@ class SplashScreenState extends State<SplashScreen>
         AnimationController(vsync: this, duration: const Duration(seconds: 8))
           ..repeat();
 
-    Future.delayed(const Duration(milliseconds: 300), () {
+    _startTimer = Timer(const Duration(milliseconds: 300), () {
       if (mounted) _logoCtrl.forward();
     });
   }
 
   @override
   void dispose() {
+    _startTimer?.cancel();
     _logoCtrl.dispose();
     _pulseCtrl.dispose();
     _particleCtrl.dispose();
@@ -252,4 +255,3 @@ class _Particle {
     required this.twinkleOffset,
   });
 }
-

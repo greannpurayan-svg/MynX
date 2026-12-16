@@ -26,6 +26,7 @@ import 'screens/profile_page_mobile.dart';
 import 'screens/realm_coins_page.dart';
 import 'package:firebase_database/firebase_database.dart' as rtdb;
 import 'constants.dart';
+import 'widgets/moon_trigger.dart';
 
 // ─────────────────────────────────────────────
 //  MAIN
@@ -89,7 +90,8 @@ class MynxRootApp extends StatelessWidget {
 }
 
 class SplashGate extends StatefulWidget {
-  const SplashGate({super.key});
+  final FirebaseAuth? auth;
+  const SplashGate({super.key, this.auth});
   @override
   State<SplashGate> createState() => _SplashGateState();
 }
@@ -151,7 +153,7 @@ class _SplashGateState extends State<SplashGate> {
     if (!_ready) return const SplashScreen();
 
     return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(),
+      stream: (widget.auth ?? FirebaseAuth.instance).authStateChanges(),
       builder: (_, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
           return const SplashScreen();
@@ -598,7 +600,7 @@ class _HomeFeedPageState extends State<HomeFeedPage> {
           Positioned(
             top: 0,
             left: -20,
-            child: _FeedMoonTrigger(
+            child: MoonTrigger(
               onTap: () => _showMoonPanel(context),
             ),
           ),
@@ -1193,74 +1195,6 @@ class _NotificationBell extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-class _FeedMoonTrigger extends StatefulWidget {
-  final VoidCallback onTap;
-  const _FeedMoonTrigger({required this.onTap});
-  @override
-  State<_FeedMoonTrigger> createState() => _FeedMoonTriggerState();
-}
-
-class _FeedMoonTriggerState extends State<_FeedMoonTrigger>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _ctrl;
-  late Animation<double> _slideAnim;
-  bool _pulled = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 350));
-    _slideAnim = Tween<double>(begin: 0, end: 28)
-        .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  void _onTap() {
-    if (!_pulled) {
-      _ctrl.forward();
-      setState(() => _pulled = true);
-      widget.onTap();
-      Future.delayed(const Duration(milliseconds: 500), () {
-        if (mounted) {
-          _ctrl.reverse();
-          setState(() => _pulled = false);
-        }
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: _onTap,
-      child: AnimatedBuilder(
-        animation: _slideAnim,
-        builder: (_, __) {
-          final heightFactor = 0.5 + (_slideAnim.value / 28.0) * 0.3;
-          return ClipRect(
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              heightFactor: heightFactor,
-              child: Image.asset(
-                'assets/images/moonstars.png',
-                width: 70,
-                height: 120,
-                fit: BoxFit.contain,
-              ),
-            ),
-          );
-        },
-      ),
     );
   }
 }
